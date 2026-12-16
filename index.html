@@ -1,0 +1,118 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 🎀</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: #fff0f5;
+  color: #d63384;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.page.active {
+  display: flex;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+button {
+  background: #ffb6c9;
+  color: #a61e60;
+  border: 2px solid white;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 17px;
+  margin: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #f5b5cf;
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+.bow {
+  font-size: 45px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page active" id="page1">
+  <div class="bow">🎀</div>
+  <h1>Hiii Birthday Boy! 💗</h1>
+  <p>I have a little surprise for you...</p>
+  <button onclick="nextPage(2)">TOUCH ME 💌</button>
+</div>
+
+<div class="page" id="page2">
+  <div class="heart">💗</div>
+  <h1>Hey My Love!</h1>
+  <p>Today is all about you, my favourite human.</p>
+  <button onclick="nextPage(3)">Open your surprise 🎀</button>
+</div>
+  <div class="page" id="page3">
+  <div class="bow">💋🎀💗</div>
+  <h1>5 Reasons I'm Flirting With You!</h1>
+  <p id="flirtLine">Are you Google? Because you've got everything I've been searching for. 😭💗</p>
+  <p id="flirtCount">Flirt 1 of 5</p>
+  <button onclick="nextFlirt()">Next Flirt 💋</button>
+  <button onclick="nextPage(4)">I'm Blushing! 🙈</button>
+</div>
+
+const flirts = [
+  "Are you Google? Because you've got everything I've been searching for. 😭💗",
+  "Are you a magician? Because whenever I look at you, everyone else disappears. ✨",
+  "Are you Wi-Fi? Because I'm feeling a strong connection… and I don't want to disconnect. 😂",
+  "Are you chocolate? Because you're dangerously addictive, and I have absolutely no self-control around you. 🍫",
+  "Can you stop being so handsome? I'm trying to behave, but you're making it VERY difficult. 🙈💋"
+];
+
+let flirtIndex = 0;
+
+function nextFlirt() {
+  if (flirtIndex < flirts.length - 1) {
+    flirtIndex++;
+    document.getElementById("flirtLine").innerText = flirts[flirtIndex];
+    document.getElementById("flirtCount").innerText =
+      "Flirt " + (flirtIndex + 1) + " of 5";
+  } else {
+    nextPage(4);
+  }
+}
+
